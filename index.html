@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mera Pehla Page</title>
+    
+    <style>
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+        h1 {
+            color: #ff4500;
+        }
+        p {
+            color: #333333;
+            font-size: 18px;
+        }
+        
+        /* Digital Clock ka Sundar Style */
+        .clock-container {
+            background-color: #333; /* Dark background */
+            color: #0df;            /* Neon digital color text */
+            font-family: 'Courier New', Courier, monospace; 
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+            width: 200px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #008cba;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #005f73;
+        }
+        .my-link {
+            .my-link {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 24px;
+    font-size: 16px;
+    background-color: #ff4500; /* Orange-red rang ka button */
+    color: white;              /* Safed text */
+    text-decoration: none;     /* Niche ki line hatane ke liye */
+    border-radius: 5px;        /* Corners gol karne ke liye */
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.my-link:hover {
+    background-color: #cd3700; /* Mouse le jaane par thoda dark orange */
+    text-decoration: none;
+}
+            display: block;
+            margin-top: 20px;
+            color: #ff4500;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .my-link:hover {
+            text-decoration: underline;
+        }
+        .profile-img {
+            width: 150px;       
+            height: 150px;      
+            border-radius: 50%; 
+            margin: 20px 0;     
+            border: 3px solid #008cba; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Live Clock ka Box -->
+    <div class="clock-container">
+        <h2>Live Time: <span id="MyClockDisplay">00:00:00</span></h2>
+    </div>
+
+    <h1>Hello World!</h1>
+    <p>Main MacBook par coding seekh raha hoon.</p>
+    
+    <img src="myphoto.jpg" alt="Mera Photo" class="profile-img">
+    <br><br>
+
+    <input type="text" id="userInput" placeholder="Apna Naam Likhiye">
+    <button onclick="naamBatao()">Submit</button>
+
+    <!-- Links -->
+    <a href="about.html" class="my-link">Mere Baare Mein Jaanein (About Me)</a>
+    <a href="https://www.google.com" target="_blank" class="my-link">Google par jaane ke liye yahan click karein</a>
+
+    <script>
+        // Clock ko chalane waala logic
+        function showTime(){
+            var date = new Date(); 
+            var h = date.getHours(); 
+            var m = date.getMinutes(); 
+            var s = date.getSeconds(); 
+            
+            // Single digit ke aage 0 lagane ke liye
+            if(h < 10) { h = "0" + h; }
+            if(m < 10) { m = "0" + m; }
+            if(s < 10) { s = "0" + s; }
+            
+            var time = h + ":" + m + ":" + s;
+            document.getElementById("MyClockDisplay").innerText = time;
+            
+            setTimeout(showTime, 1000); // Har 1 second baad update karega
+        }
+
+        // Clock shuru karne ke liye call kiya
+        showTime();
+
+        // Submit button waala logic
+        function naamBatao() {
+            var naam = document.getElementById("userInput").value;
+            if(naam === "") {
+                alert("Pehle apna naam toh likhiye! 😊");
+            } else {
+                alert("Hello " + naam + "! Welcome to coding world!");
+            }
+        }
+    </script>
+
+</body>
+</html>
